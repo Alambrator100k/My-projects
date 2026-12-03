@@ -1,636 +1,328 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
-    <title>مشاريع Alambrator100k</title>
-    <!-- أيقونات محسنة -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
-        :root {
-            --bg-primary: #0f0c29;
-            --bg-secondary: #302b63;
-            --bg-card: rgba(20, 18, 48, 0.75);
-            --text-primary: #f0f0f0;
-            --text-secondary: #c8d0ff;
-            --border-light: rgba(255,255,255,0.06);
-            --shadow: 0 20px 40px -12px rgba(0,0,0,0.6);
-            --glass: rgba(255,255,255,0.06);
-            --header-bg: rgba(255,255,255,0.06);
-            --stat-bg: rgba(255,255,255,0.06);
-            --tag-bg: rgba(255,255,255,0.04);
-            --btn-bg: rgba(255,255,255,0.04);
-            --footer-border: rgba(255,255,255,0.04);
-            --transition: 0.4s cubic-bezier(0.15, 0.75, 0.48, 1);
-        }
-        /* الوضع الفاتح */
-        body.light-mode {
-            --bg-primary: #f4f6fc;
-            --bg-secondary: #d9e0f0;
-            --bg-card: rgba(255, 255, 255, 0.85);
-            --text-primary: #1a1a2e;
-            --text-secondary: #2d3a5e;
-            --border-light: rgba(0,0,0,0.08);
-            --shadow: 0 20px 40px -12px rgba(0,0,0,0.15);
-            --glass: rgba(255,255,255,0.5);
-            --header-bg: rgba(255,255,255,0.4);
-            --stat-bg: rgba(255,255,255,0.5);
-            --tag-bg: rgba(0,0,0,0.04);
-            --btn-bg: rgba(0,0,0,0.04);
-            --footer-border: rgba(0,0,0,0.08);
-        }
-
-        body {
-            background: linear-gradient(145deg, var(--bg-primary), var(--bg-secondary));
-            min-height: 100vh;
-            padding: 20px;
-            color: var(--text-primary);
-            line-height: 1.6;
-            transition: background var(--transition), color var(--transition);
-        }
-        .container {
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-        /* هيدر مع تأثير زجاجي */
-        header {
-            text-align: center;
-            padding: 30px 20px 20px;
-            margin-bottom: 30px;
-            background: var(--header-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 50px;
-            border: 1px solid var(--border-light);
-            box-shadow: var(--shadow);
-            transition: background var(--transition), border var(--transition);
-        }
-        h1 {
-            font-size: 2.8rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #f7971e, #ffd200);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-shadow: 0 0 30px rgba(255, 210, 0, 0.2);
-            letter-spacing: -0.5px;
-        }
-        .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            color: var(--text-secondary);
-            margin-top: 6px;
-            font-weight: 300;
-        }
-        /* أزرار التحكم (ملء الشاشة + الوضع) */
-        .control-bar {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            margin-top: 18px;
-            flex-wrap: wrap;
-        }
-        .ctrl-btn {
-            background: var(--glass);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border: 1px solid var(--border-light);
-            color: var(--text-secondary);
-            padding: 8px 20px;
-            border-radius: 60px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-        .ctrl-btn:hover {
-            background: rgba(255,215,0,0.12);
-            border-color: #ffd700;
-            color: #ffd700;
-            transform: translateY(-2px);
-        }
-        .ctrl-btn i {
-            font-size: 1rem;
-        }
-
-        /* الإحصائيات مع أنيميشن عد */
-        .stats {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-            margin: 30px 0 10px;
-        }
-        .stat-item {
-            background: var(--stat-bg);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            padding: 12px 32px;
-            border-radius: 60px;
-            border: 1px solid var(--border-light);
-            min-width: 120px;
-            transition: 0.3s;
-            box-shadow: var(--shadow);
-        }
-        .stat-item:hover {
-            transform: scale(1.03);
-            border-color: #ffd700;
-        }
-        .stat-number {
-            font-size: 2.2rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #f7971e, #ffd200);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .stat-label {
-            font-size: 0.9rem;
-            opacity: 0.8;
-            color: var(--text-secondary);
-        }
-        /* أزرار الفلتر */
-        .filter-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin: 30px 0 35px;
-            flex-wrap: wrap;
-        }
-        .filter-btn {
-            padding: 10px 28px;
-            background: var(--glass);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            color: var(--text-secondary);
-            border: 1px solid var(--border-light);
-            border-radius: 60px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-        .filter-btn:hover {
-            background: rgba(255,215,0,0.12);
-            border-color: #ffd700;
-            color: #ffd700;
-            transform: translateY(-2px);
-        }
-        .filter-btn.active {
-            background: linear-gradient(135deg, #f7971e, #ffd200);
-            color: #1a1a2e;
-            border-color: #ffd700;
-            font-weight: 700;
-            box-shadow: 0 8px 25px rgba(255, 210, 0, 0.25);
-        }
-        /* شبكة البطاقات */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
-            padding: 6px 0 30px;
-        }
-        /* بطاقة المشروع */
-        .project-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 28px;
-            overflow: hidden;
-            border: 1px solid var(--border-light);
-            box-shadow: var(--shadow);
-            transition: all 0.3s cubic-bezier(0.15, 0.75, 0.48, 1);
-            opacity: 0;
-            transform: translateY(40px);
-            animation: cardEntrance 0.6s cubic-bezier(0.15, 0.75, 0.48, 1) forwards;
-            position: relative;
-        }
-        .project-card:nth-child(1) { animation-delay: 0.05s; }
-        .project-card:nth-child(2) { animation-delay: 0.10s; }
-        .project-card:nth-child(3) { animation-delay: 0.15s; }
-        .project-card:nth-child(4) { animation-delay: 0.20s; }
-        .project-card:nth-child(5) { animation-delay: 0.25s; }
-        .project-card:nth-child(6) { animation-delay: 0.30s; }
-        .project-card:nth-child(7) { animation-delay: 0.35s; }
-        .project-card:nth-child(8) { animation-delay: 0.40s; }
-        .project-card:nth-child(9) { animation-delay: 0.45s; }
-        .project-card:nth-child(10) { animation-delay: 0.50s; }
-        .project-card:nth-child(11) { animation-delay: 0.55s; }
-        .project-card:nth-child(12) { animation-delay: 0.60s; }
-        .project-card:nth-child(13) { animation-delay: 0.65s; }
-        .project-card:nth-child(14) { animation-delay: 0.70s; }
-        .project-card:nth-child(15) { animation-delay: 0.75s; }
-        .project-card:nth-child(16) { animation-delay: 0.80s; }
-        .project-card:nth-child(17) { animation-delay: 0.85s; }
-        .project-card:nth-child(18) { animation-delay: 0.90s; }
-        .project-card:nth-child(19) { animation-delay: 0.95s; }
-        .project-card:nth-child(20) { animation-delay: 1.00s; }
-        .project-card:nth-child(21) { animation-delay: 1.05s; }
-        .project-card:nth-child(22) { animation-delay: 1.10s; }
-        .project-card:nth-child(23) { animation-delay: 1.15s; }
-        .project-card:nth-child(24) { animation-delay: 1.20s; }
-        .project-card:nth-child(25) { animation-delay: 1.25s; }
-        .project-card:nth-child(26) { animation-delay: 1.30s; }
-        .project-card:nth-child(27) { animation-delay: 1.35s; }
-        .project-card:nth-child(28) { animation-delay: 1.40s; }
-        .project-card:nth-child(29) { animation-delay: 1.45s; }
-        .project-card:nth-child(30) { animation-delay: 1.50s; }
-        .project-card:nth-child(31) { animation-delay: 1.55s; }
-        .project-card:nth-child(32) { animation-delay: 1.60s; }
-        .project-card:nth-child(33) { animation-delay: 1.65s; }
-        .project-card:nth-child(34) { animation-delay: 1.70s; }
-
-        @keyframes cardEntrance {
-            0% { opacity: 0; transform: translateY(40px) scale(0.96); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .project-card:hover {
-            transform: translateY(-8px) scale(1.01);
-            border-color: rgba(255, 215, 0, 0.3);
-            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.4);
-        }
-        .project-header {
-            background: linear-gradient(145deg, rgba(255,215,0,0.06), rgba(255,180,0,0.02));
-            padding: 22px 22px 18px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            border-bottom: 1px solid var(--border-light);
-        }
-        .project-icon {
-            width: 60px;
-            height: 60px;
-            background: rgba(255,215,0,0.12);
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-            color: #ffd700;
-            box-shadow: 0 6px 18px rgba(255,215,0,0.1);
-            transition: 0.3s;
-            flex-shrink: 0;
-        }
-        .project-card:hover .project-icon {
-            background: rgba(255,215,0,0.2);
-            transform: rotate(2deg) scale(1.03);
-        }
-        .project-title-main h3 {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            letter-spacing: -0.3px;
-        }
-        .project-type {
-            background: rgba(255,215,0,0.15);
-            padding: 4px 14px;
-            border-radius: 40px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #ffd700;
-            display: inline-block;
-            letter-spacing: 0.3px;
-        }
-        .project-content {
-            padding: 20px 22px 25px;
-        }
-        .project-description {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-            line-height: 1.7;
-            font-weight: 300;
-        }
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 22px;
-        }
-        .tech-tag {
-            background: var(--tag-bg);
-            border: 1px solid var(--border-light);
-            padding: 5px 14px;
-            border-radius: 40px;
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            font-weight: 500;
-            transition: 0.2s;
-        }
-        .tech-tag:hover {
-            background: rgba(255,215,0,0.08);
-            border-color: rgba(255,215,0,0.2);
-            color: #ffd700;
-        }
-        .project-links {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .btn {
-            padding: 10px 22px;
-            border-radius: 60px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.85rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.25s ease;
-            border: 1px solid var(--border-light);
-            cursor: pointer;
-            background: var(--btn-bg);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            color: var(--text-secondary);
-        }
-        .btn-github {
-            background: rgba(36, 41, 46, 0.5);
-            border-color: var(--border-light);
-            color: #f0f0f0;
-        }
-        .btn-github i { color: #f0f0f0; }
-        .btn-demo {
-            background: linear-gradient(135deg, #f7971e, #ffd200);
-            color: #0f0c29;
-            font-weight: 700;
-            border-color: #ffd700;
-            box-shadow: 0 8px 20px rgba(255, 210, 0, 0.15);
-        }
-        .btn-demo i { color: #0f0c29; }
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
-        }
-        .btn-github:hover {
-            background: #2d333b;
-            border-color: #ffd700;
-            color: #fff;
-        }
-        .btn-demo:hover {
-            background: linear-gradient(135deg, #ffb800, #ffd700);
-            box-shadow: 0 10px 35px rgba(255, 210, 0, 0.3);
-            transform: scale(1.02) translateY(-3px);
-        }
-        .btn-disabled {
-            background: rgba(255,255,255,0.03);
-            color: #6a6f8a;
-            border-color: rgba(255,255,255,0.03);
-            cursor: default;
-            opacity: 0.6;
-        }
-        body.light-mode .btn-disabled {
-            background: rgba(0,0,0,0.03);
-            color: #888;
-        }
-        footer {
-            text-align: center;
-            padding: 40px 20px 20px;
-            margin-top: 40px;
-            border-top: 1px solid var(--footer-border);
-            color: var(--text-secondary);
-            transition: border var(--transition);
-        }
-        .update-info {
-            background: var(--glass);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            padding: 20px 25px;
-            border-radius: 40px;
-            margin: 20px auto 0;
-            max-width: 500px;
-            border: 1px solid var(--border-light);
-            font-size: 0.9rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px 28px;
-            transition: background var(--transition), border var(--transition);
-        }
-        .update-info i { color: #ffd700; }
-        @media (max-width: 640px) {
-            h1 { font-size: 2rem; }
-            .stats { gap: 12px; }
-            .stat-item { padding: 8px 18px; min-width: 80px; }
-            .stat-number { font-size: 1.8rem; }
-            .project-header { flex-wrap: wrap; justify-content: center; text-align: center; }
-            .project-icon { width: 50px; height: 50px; font-size: 22px; }
-            .filter-btn { padding: 8px 18px; font-size: 0.8rem; }
-            .control-bar { gap: 8px; }
-            .ctrl-btn { padding: 6px 14px; font-size: 0.75rem; }
-        }
-        /* تأثير وميض لامع للبطاقات */
-        .project-card::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 30% 40%, rgba(255,215,0,0.02), transparent 70%);
-            pointer-events: none;
-            opacity: 0;
-            transition: 0.6s;
-        }
-        .project-card:hover::after { opacity: 1; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة مشاريع ALAMBRATOR 👑</title>
+<meta name="description" content="مكتبة مشاريع ALAMBRATOR — كل المشاريع منظمة في مجموعات، سريعة وخفيفة.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--radius:18px;--ease:cubic-bezier(.22,.8,.3,1)}
+body[data-theme="light"]{
+  --bg:#f5f7fc;--bg2:#e8edf7;--card:#ffffff;--card2:#f0f3fa;
+  --text:#131a2e;--text2:#4a5670;--border:rgba(19,26,46,.09);
+  --accent:#c9a227;--accent2:#a3821a;--star:#e6b800;
+  --header:rgba(245,247,252,.92);--shadow:0 10px 30px -12px rgba(30,40,80,.18);
+  --chip:#fff;--modal:rgba(19,26,46,.5);--track:rgba(19,26,46,.08)}
+body[data-theme="dark"]{
+  --bg:#0d1020;--bg2:#171a35;--card:#1b1f3d;--card2:#232848;
+  --text:#f0f2fa;--text2:#aab2d5;--border:rgba(240,242,250,.1);
+  --accent:#e8c451;--accent2:#f2d67c;--star:#ffd94d;
+  --header:rgba(13,16,32,.92);--shadow:0 10px 30px -12px rgba(0,0,0,.55);
+  --chip:#232848;--modal:rgba(0,0,0,.65);--track:rgba(240,242,250,.08)}
+body[data-theme="gold"]{
+  --bg:#1a1408;--bg2:#2b2210;--card:#261e0e;--card2:#322713;
+  --text:#f7ecd0;--text2:#cbb37e;--border:rgba(247,236,208,.12);
+  --accent:#e0a92e;--accent2:#f0c561;--star:#ffd94d;
+  --header:rgba(26,20,8,.92);--shadow:0 10px 30px -12px rgba(0,0,0,.55);
+  --chip:#322713;--modal:rgba(0,0,0,.65);--track:rgba(247,236,208,.1)}
+body[data-theme="ocean"]{
+  --bg:#081520;--bg2:#0e2436;--card:#102638;--card2:#163048;
+  --text:#e8f3fb;--text2:#9dc2da;--border:rgba(232,243,251,.1);
+  --accent:#3fc1c9;--accent2:#6fd6dd;--star:#ffd94d;
+  --header:rgba(8,21,32,.92);--shadow:0 10px 30px -12px rgba(0,0,0,.5);
+  --chip:#163048;--modal:rgba(0,0,0,.6);--track:rgba(232,243,251,.08)}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Tahoma,Arial,sans-serif;
+  background:linear-gradient(160deg,var(--bg),var(--bg2));
+  color:var(--text);min-height:100vh;line-height:1.65;
+  transition:background .5s var(--ease),color .5s var(--ease)}
+a{color:inherit}
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:50;background:var(--header);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
+  padding:14px 20px}
+.hwrap{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:1px}
+.brand .crown{font-size:1.5rem}
+.brand small{display:block;font-size:.7rem;font-weight:600;color:var(--text2);letter-spacing:0}
+.search{flex:1;min-width:200px;position:relative}
+.search input{
+  width:100%;padding:10px 40px 10px 14px;border-radius:999px;
+  border:1px solid var(--border);background:var(--card);color:var(--text);
+  font-size:.95rem;font-family:inherit;outline:none;transition:border .3s,box-shadow .3s}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.search .sic{position:absolute;top:50%;right:14px;transform:translateY(-50%);opacity:.55;pointer-events:none}
+.themes{display:flex;gap:6px;align-items:center}
+.themes button{
+  width:34px;height:34px;border-radius:50%;border:2px solid var(--border);
+  cursor:pointer;font-size:.95rem;display:grid;place-items:center;
+  background:var(--chip);transition:transform .25s var(--ease),border-color .25s}
+.themes button:hover{transform:scale(1.12)}
+.themes button.on{border-color:var(--accent);transform:scale(1.12)}
+/* ---------- Group nav chips ---------- */
+.gnav{max-width:1280px;margin:16px auto 0;padding:0 20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.gnav::-webkit-scrollbar{display:none}
+.gnav a{
+  white-space:nowrap;text-decoration:none;font-size:.82rem;font-weight:700;
+  background:var(--chip);border:1px solid var(--border);color:var(--text2);
+  padding:7px 14px;border-radius:999px;transition:all .3s var(--ease)}
+.gnav a:hover{color:var(--accent2);border-color:var(--accent)}
+/* ---------- Groups ---------- */
+main{max-width:1280px;margin:0 auto;padding:10px 20px 40px}
+.group{margin-top:34px;content-visibility:auto;contain-intrinsic-size:auto 340px}
+.ghead{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;padding:0 4px}
+.ghead .gicon{font-size:1.4rem}
+.ghead h2{font-size:1.2rem;font-weight:800}
+.ghead .count{font-size:.78rem;color:var(--text2);font-weight:600}
+.railwrap{position:relative}
+.rail{
+  display:flex;gap:16px;overflow-x:auto;padding:6px 4px 16px;
+  scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--track) transparent}
+.rail::-webkit-scrollbar{height:6px}
+.rail::-webkit-scrollbar-thumb{background:var(--track);border-radius:99px}
+.card{
+  scroll-snap-align:start;flex:0 0 252px;background:var(--card);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;display:flex;flex-direction:column;gap:10px;position:relative;
+  box-shadow:var(--shadow);
+  opacity:0;transform:translateY(16px);
+  transition:opacity .55s var(--ease),transform .55s var(--ease),border-color .3s}
+.card.show{opacity:1;transform:none}
+.card:hover{border-color:var(--accent)}
+.card .picon{
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+  font-size:1.55rem;background:var(--card2);border:1px solid var(--border)}
+.card h3{font-size:1.02rem;font-weight:800;line-height:1.4}
+.card .repo{font-size:.7rem;color:var(--text2);direction:ltr;text-align:right;font-weight:600}
+.card p{font-size:.82rem;color:var(--text2);flex:1}
+.star{
+  position:absolute;top:12px;left:12px;font-size:.68rem;font-weight:800;
+  color:#3a2f00;background:linear-gradient(135deg,#ffe27a,var(--star));
+  padding:3px 10px;border-radius:999px;box-shadow:0 3px 8px -2px rgba(230,184,0,.5)}
+.card .actions{display:flex;gap:8px;align-items:center}
+.open{
+  flex:1;text-align:center;border:none;cursor:pointer;font-family:inherit;
+  background:var(--accent);color:#241c00;font-weight:800;font-size:.82rem;
+  padding:9px 10px;border-radius:12px;transition:filter .25s,transform .25s}
+.open:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.gh{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  border:1px solid var(--border);background:var(--card2);text-decoration:none;
+  font-size:1rem;transition:border-color .25s}
+.gh:hover{border-color:var(--accent)}
+.nolive{font-size:.68rem;color:var(--text2);border:1px dashed var(--border);padding:2px 8px;border-radius:99px}
+.pw{font-size:.72rem;font-weight:700;color:var(--accent2);background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px dashed var(--accent);padding:5px 10px;border-radius:10px;direction:auto;user-select:all}
+.arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--border);
+  background:var(--card);color:var(--text);cursor:pointer;font-size:1rem;
+  display:grid;place-items:center;opacity:0;transition:opacity .3s;box-shadow:var(--shadow)}
+.railwrap:hover .arrow{opacity:1}
+.arrow.prev{right:-8px}.arrow.next{left:-8px}
+@media (hover:none){.arrow{display:none}}
+/* ---------- Modal viewer ---------- */
+.modal{
+  position:fixed;inset:0;z-index:100;background:var(--modal);
+  display:none;align-items:center;justify-content:center;padding:18px}
+.modal.on{display:flex}
+.mbox{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  width:100%;max-width:1100px;height:88vh;display:flex;flex-direction:column;
+  overflow:hidden;box-shadow:var(--shadow)}
+.mbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border)}
+.mbar .mt{font-weight:800;font-size:.95rem;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbar a,.mbar button{
+  text-decoration:none;border:1px solid var(--border);background:var(--card2);
+  color:var(--text);font-family:inherit;font-size:.78rem;font-weight:700;
+  padding:7px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.mframe{flex:1;position:relative;background:#fff}
+.mframe iframe{width:100%;height:100%;border:0}
+.mload{position:absolute;inset:0;display:grid;place-items:center;font-size:2rem;pointer-events:none}
+/* ---------- Misc ---------- */
+.empty{display:none;text-align:center;color:var(--text2);padding:50px 0;font-weight:700}
+footer{text-align:center;padding:26px 10px;color:var(--text2);font-size:.8rem}
+footer a{color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700}
+@media (max-width:640px){
+  .card{flex-basis:212px}
+  header{padding:12px 14px}
+  main{padding:6px 14px 30px}
+}
+</style>
 </head>
-<body>
-<div class="container">
-    <header>
-        <h1><i class="fas fa-code" style="background:transparent; -webkit-text-fill-color: #ffd700; margin-left: 12px;"></i> مشاريعي على GitHub</h1>
-        <p class="subtitle">معرض لأهم المشاريع والمواقع التي قمت بتطويرها</p>
-        <!-- أزرار التحكم -->
-        <div class="control-bar">
-            <button class="ctrl-btn" id="fullscreenBtn" title="ملء الشاشة"><i class="fas fa-expand"></i> ملء الشاشة</button>
-            <button class="ctrl-btn" id="themeToggle" title="تبديل الوضع"><i class="fas fa-moon"></i> <span id="themeLabel">الوضع الداكن</span></button>
-        </div>
-        <div class="stats">
-            <div class="stat-item"><span class="stat-number" id="totalProjects">0</span><div class="stat-label">مشروع</div></div>
-            <div class="stat-item"><span class="stat-number" id="withDemo">0</span><div class="stat-label">مع عرض حي</div></div>
-            <div class="stat-item"><span class="stat-number" id="webProjects">0</span><div class="stat-label">مشاريع ويب</div></div>
-        </div>
-    </header>
-
-    <div class="filter-buttons">
-        <button class="filter-btn active" data-filter="all">الكل</button>
-        <button class="filter-btn" data-filter="web">مواقع ويب</button>
-        <button class="filter-btn" data-filter="tool">أدوات</button>
-        <button class="filter-btn" data-filter="game">ألعاب</button>
+<body data-theme="light">
+<header>
+  <div class="hwrap">
+    <div class="brand"><span class="crown">👑</span><div>ALAMBRATOR<small>مكتبة المشاريع</small></div></div>
+    <div class="search">
+      <input id="q" type="search" placeholder="ابحث عن مشروع..." aria-label="بحث">
+      <span class="sic">🔍</span>
     </div>
-
-    <div class="projects-grid" id="projectsContainer"></div>
-
-    <footer>
-        <p><i class="fas fa-copyright"></i> 2024 Alambrator100k | جميع الحقوق محفوظة</p>
-        <div class="update-info">
-            <p><i class="fas fa-sync-alt"></i> <strong>عدد المشاريع الاصلي 60</strong></p>
-            <p><i class="fas fa-check-circle" style="color:#5fdb8a;"></i> المكتمل 43</p>
-            <p><i class="fas fa-spinner" style="color:#ffd700;"></i> تحت التطوير 4</p>
-            <p><i class="fas fa-times-circle" style="color:#ff6b6b;"></i> فشل 9</p>
-            <p><i class="fas fa-calendar-alt"></i> آخر تحديث: <span id="lastUpdate">ديسمبر 2024</span></p>
-        </div>
-    </footer>
+    <div class="themes" role="group" aria-label="الثيمات">
+      <button data-t="light" title="نهاري">☀️</button>
+      <button data-t="dark" title="ليلي">🌙</button>
+      <button data-t="gold" title="ذهبي">🏆</button>
+      <button data-t="ocean" title="محيطي">🌊</button>
+    </div>
+  </div>
+</header>
+<nav class="gnav" id="gnav"></nav>
+<main id="main"></main>
+<div class="empty" id="empty">لا توجد نتائج مطابقة 🔍</div>
+<div class="modal" id="modal">
+  <div class="mbox">
+    <div class="mbar">
+      <span class="mt" id="mtitle"></span>
+      <a id="mnew" href="#" target="_blank" rel="noopener">فتح في تبويب جديد ↗</a>
+      <button id="mclose">إغلاق ✕</button>
+    </div>
+    <div class="mframe"><div class="mload" id="mload">👑</div><iframe id="mframe" title="عرض المشروع"></iframe></div>
+  </div>
 </div>
+<footer><a href="https://alambrator100k.github.io/" target="_blank" rel="noopener">&#128081; ALAMBRATOR</a></footer>
 <script>
-    // بيانات المشاريع (34 مشروع)
-    const projects = [
-        {id:1,name:"as",description:"موقع سيرة ذاتية تفاعلي يعرض معلومات عن أيمن أبوزيد (Alambrator100k).",githubUrl:"https://github.com/Alambrator100k/as",demoUrl:"https://alambrator100k.github.io/as/",icon:"fas fa-user-circle",type:"web",technologies:["HTML"]},
-        {id:2,name:"rat",description:"تجربة محاكاة تفاعلية لبرمجية RAT (أداة إدارة عن بعد) في المتصفح.",githubUrl:"https://github.com/Alambrator100k/rat",demoUrl:"https://alambrator100k.github.io/rat/",icon:"fas fa-gamepad",type:"game",technologies:["HTML"]},
-        {id:3,name:"rat1",description:"لعبة محاكاة للهاكر في واجهة متصفح تفاعلية.",githubUrl:"https://github.com/Alambrator100k/rat1",demoUrl:"https://alambrator100k.github.io/rat1/",icon:"fas fa-user-secret",type:"game",technologies:["HTML"]},
-        {id:4,name:"Collect-image-information-",description:"أداة لتحليل وجمع المعلومات الأساسية من الصور عبر المتصفح.",githubUrl:"https://github.com/Alambrator100k/Collect-image-information-",demoUrl:"https://alambrator100k.github.io/Collect-image-information-/",icon:"fas fa-image",type:"tool",technologies:["HTML"]},
-        {id:5,name:"Collect-image-information-1",description:"النسخة المطورة (Pro) من أداة تحليل وجمع معلومات الصور.",githubUrl:"https://github.com/Alambrator100k/Collect-image-information-1",demoUrl:"https://alambrator100k.github.io/Collect-image-information-1/",icon:"fas fa-images",type:"tool",technologies:["HTML"]},
-        {id:6,name:"Shorten-links-",description:"أداة لاختصار الروابط وإنشاء رمز QR (باركود) لها.",githubUrl:"https://github.com/Alambrator100k/Shorten-links-",demoUrl:"https://alambrator100k.github.io/Shorten-links-/",icon:"fas fa-link",type:"tool",technologies:["HTML"]},
-        {id:7,name:"-",description:"أداة لاختبار قوة وأداء جهاز الكمبيوتر الخاص بك عبر المتصفح.",githubUrl:"https://github.com/Alambrator100k/-",demoUrl:"https://alambrator100k.github.io/-/",icon:"fas fa-tachometer-alt",type:"tool",technologies:["HTML"]},
-        {id:8,name:"System-stress-V1",description:"الإصدار الأول من أداة اختبار إجهاد النظام (System Stress Test).",githubUrl:"https://github.com/Alambrator100k/System-stress-V1",demoUrl:"https://alambrator100k.github.io/System-stress-V1/",icon:"fas fa-microchip",type:"tool",technologies:["HTML"]},
-        {id:9,name:"stress-test-V2",description:"أداة اختبار إجهاد النظام v2.",githubUrl:"https://github.com/Alambrator100k/stress-test-V2",demoUrl:"https://alambrator100k.github.io/stress-test-V2/",icon:"fas fa-server",type:"tool",technologies:["HTML"]},
-        {id:10,name:"System-stress-V3",description:"أداة اختبار إجهاد النظام v3.",githubUrl:"https://github.com/Alambrator100k/System-stress-V3",demoUrl:"https://alambrator100k.github.io/System-stress-V3/",icon:"fas fa-heartbeat",type:"tool",technologies:["HTML"]},
-        {id:11,name:"py",description:"موقع محرر أكواد بايثون.",githubUrl:"https://github.com/Alambrator100k/py",demoUrl:"https://alambrator100k.github.io/py/",icon:"fab fa-python",type:"web",technologies:["HTML"]},
-        {id:12,name:"URL",description:"موقع فحص الروابط.",githubUrl:"https://github.com/Alambrator100k/URL",demoUrl:"https://alambrator100k.github.io/URL/",icon:"fas fa-search",type:"web",technologies:["HTML"]},
-        {id:13,name:"ai",description:"موقع مدونة عن الذكاء الاصطناعي.",githubUrl:"https://github.com/Alambrator100k/ai",demoUrl:"https://alambrator100k.github.io/ai/",icon:"fas fa-robot",type:"web",technologies:["HTML"]},
-        {id:14,name:"html2",description:"محرر أكواد HTML احترافي v2.",githubUrl:"https://github.com/Alambrator100k/html2",demoUrl:"https://alambrator100k.github.io/html2/",icon:"fas fa-code",type:"web",technologies:["HTML"]},
-        {id:15,name:"cv",description:"موقع مصمم صور سيرة ذاتية احترافي للعمل.",githubUrl:"https://github.com/Alambrator100k/cv",demoUrl:"https://alambrator100k.github.io/cv/",icon:"fas fa-file-image",type:"web",technologies:["HTML","CSS","JS"]},
-        {id:16,name:"cv1",description:"موقع مصمم صور سيرة ذاتية للطلاب.",githubUrl:"https://github.com/Alambrator100k/cv1",demoUrl:"https://alambrator100k.github.io/cv1/",icon:"fas fa-user-graduate",type:"web",technologies:["HTML"]},
-        {id:17,name:"to-examine-WEB",description:"فحص الموقع وتحليلها النسخه v1 تحت التطوير",githubUrl:"https://github.com/Alambrator100k/to-examine-WEB",demoUrl:"https://alambrator100k.github.io/to-examine-WEB/",icon:"fas fa-qrcode",type:"tool",technologies:["HTML","JS"]},
-        {id:18,name:"English4Dev",description:"موقع تعلم كلمات إنجليزية للمبرمجين.",githubUrl:"https://github.com/Alambrator100k/English4Dev",demoUrl:"https://alambrator100k.github.io/English4Dev/",icon:"fas fa-language",type:"web",technologies:["HTML"]},
-        {id:19,name:"RAT-AS",description:"لعبة محاكاة تطبيق RAT باسم Alambrator.",githubUrl:"https://github.com/Alambrator100k/RAT-AS",demoUrl:"https://alambrator100k.github.io/RAT-AS/",icon:"fas fa-gamepad",type:"game",technologies:["HTML"]},
-        {id:20,name:"Services",description:"موقع طلب خدمات رقمية من متخصصين.",githubUrl:"https://github.com/Alambrator100k/Services",demoUrl:"https://alambrator100k.github.io/Services/",icon:"fas fa-handshake",type:"web",technologies:["HTML","JS","CSS"]},
-        {id:21,name:"Track-information",description:"أداة جمع وتتبع معلومات.",githubUrl:"https://github.com/Alambrator100k/Track-information",demoUrl:"https://alambrator100k.github.io/Track-information/",icon:"fas fa-satellite-dish",type:"tool",technologies:["HTML","JS","CSS"]},
-        {id:22,name:"a-store-",description:"موقع لمتجر خدمات إلكترونية.",githubUrl:"https://github.com/Alambrator100k/a-store-",demoUrl:"https://alambrator100k.github.io/a-store-/",icon:"fas fa-store",type:"web",technologies:["HTML","CSS"]},
-        {id:23,name:"hak_v1",description:"لعبة محاكاة الهكر المحترف v1.",githubUrl:"https://github.com/Alambrator100k/hak_v1",demoUrl:"https://alambrator100k.github.io/hak_v1/",icon:"fas fa-user-ninja",type:"game",technologies:["JS"]},
-        {id:24,name:"hak_v2",description:"لعبة محاكاة الهكر المحترف v2.",githubUrl:"https://github.com/Alambrator100k/hak_v2",demoUrl:"https://alambrator100k.github.io/hak_v2/",icon:"fas fa-user-ninja",type:"game",technologies:["JS"]},
-        {id:25,name:"hak_v3",description:"لعبة محاكاة الهكر المحترف v3.",githubUrl:"https://github.com/Alambrator100k/hak_v3",demoUrl:"https://alambrator100k.github.io/hak_v3/",icon:"fas fa-user-ninja",type:"game",technologies:["JS"]},
-        {id:26,name:"##2",description:"ثغره##2 للمكالمات",githubUrl:"https://github.com/Alambrator100k/-2",demoUrl:"https://alambrator100k.github.io/-2/",icon:"fas fa-phone-alt",type:"tool",technologies:["HTML"]},
-        {id:27,name:"Featured-text",description:"تصميم وزخرفه النصوص موقع متكامل مع رموز مميزه",githubUrl:"https://github.com/Alambrator100k/Featured-text",demoUrl:"https://alambrator100k.github.io/Featured-text/",icon:"fas fa-font",type:"tool",technologies:["HTML"]},
-        {id:28,name:"slogan",description:"تصميم شعارات بأسمك مع طوابع إموجي",githubUrl:"https://github.com/Alambrator100k/slogan",demoUrl:"https://alambrator100k.github.io/slogan/",icon:"fas fa-signature",type:"tool",technologies:["HTML"]},
-        {id:29,name:"mind-map",description:"مصمم خريطه ذهنيه احترافي يعمل علي الكمبيوتر افضل",githubUrl:"https://github.com/Alambrator100k/mind-map",demoUrl:"https://alambrator100k.github.io/mind-map/",icon:"fas fa-project-diagram",type:"tool",technologies:["JS"]},
-        {id:30,name:"reader-pdf-pro",description:"قارئ كتب بمميزات استثنائية قارئ pdf pro",githubUrl:"https://github.com/Alambrator100k/reader-pdf-pro",demoUrl:"https://alambrator100k.github.io/reader-pdf-pro/",icon:"fas fa-book-reader",type:"tool",technologies:["HTML"]},
-        {id:31,name:"reader-pdf-",description:"قارئ كتب بمميزات استثنائية قارئ pdf",githubUrl:"https://github.com/Alambrator100k/reader-pdf-",demoUrl:"https://alambrator100k.github.io/reader-pdf-/",icon:"fas fa-file-pdf",type:"tool",technologies:["HTML"]},
-        {id:32,name:"Image-ascii-3",description:"مصمم صور ASCII v3",githubUrl:"https://github.com/Alambrator100k/Image-ascii-3",demoUrl:"https://alambrator100k.github.io/Image-ascii-3/",icon:"fas fa-image",type:"tool",technologies:["HTML"]},
-        {id:33,name:"Image-ascii",description:"مصمم صور ASCII v1",githubUrl:"https://github.com/Alambrator100k/Image-ascii",demoUrl:"https://alambrator100k.github.io/Image-ascii/",icon:"fas fa-image",type:"tool",technologies:["HTML"]},
-        {id:34,name:"Image-ascii-2",description:"مصمم صور ASCII v2",githubUrl:"https://github.com/Alambrator100k/Image-ascii-2",demoUrl:"https://alambrator100k.github.io/Image-ascii-2/",icon:"fas fa-image",type:"tool",technologies:["HTML"]}
-    ];
-
-    const container = document.getElementById('projectsContainer');
-    const filterBtns = document.querySelectorAll('.filter-btn');
-
-    function getTypeName(type) {
-        return { 'web':'موقع ويب', 'tool':'أداة', 'game':'لعبة' }[type] || 'مشروع';
-    }
-
-    function renderProjects(filter = 'all') {
-        const filtered = filter === 'all' ? projects : projects.filter(p => p.type === filter);
-        container.innerHTML = filtered.map(p => `
-            <div class="project-card">
-                <div class="project-header">
-                    <div class="project-icon"><i class="${p.icon}"></i></div>
-                    <div class="project-title-main"><h3>${p.name}</h3><span class="project-type">${getTypeName(p.type)}</span></div>
-                </div>
-                <div class="project-content">
-                    <p class="project-description">${p.description}</p>
-                    <div class="project-tech">${p.technologies.map(t => `<span class="tech-tag">${t}</span>`).join('')}</div>
-                    <div class="project-links">
-                        <a href="${p.githubUrl}" target="_blank" class="btn btn-github"><i class="fab fa-github"></i> كود المصدر</a>
-                        ${p.demoUrl ? `<a href="${p.demoUrl}" target="_blank" class="btn btn-demo"><i class="fas fa-external-link-alt"></i> عرض الموقع</a>` 
-                                     : `<span class="btn btn-disabled"><i class="fas fa-times-circle"></i> لا يوجد عرض</span>`}
-                    </div>
-                </div>
-            </div>
-        `).join('');
-        updateStats();
-    }
-
-    function updateStats() {
-        document.getElementById('totalProjects').textContent = projects.length;
-        document.getElementById('withDemo').textContent = projects.filter(p => p.demoUrl).length;
-        document.getElementById('webProjects').textContent = projects.filter(p => p.type === 'web').length;
-    }
-
-    // فلتر
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-            renderProjects(this.dataset.filter);
-        });
+const GROUPS=[
+{icon:"👤",name:"الموقع الشخصي والسيرة الذاتية",items:[
+ {r:"alambrator100k.github.io",t:"الموقع الرئيسي",d:"موقع ALAMBRATOR الرئيسي — أيمن أبوزيد",icon:"👑",star:1},
+ {r:"as",t:"أس — السيرة الذاتية",d:"موقع السيرة الذاتية التفاعلي",icon:"✨"},
+ {r:"Ayman-Abu-Zeid-3",t:"السيرة الذاتية برو",d:"النسخة الاحترافية من السيرة الذاتية",icon:"📇"},
+ {r:"Ayman-Abu-Zeid-2",t:"السيرة الذاتية ٢",d:"النسخة الثانية من موقع السيرة الذاتية",icon:"📄"},
+ {r:"Ayman-Abu-Zeid",t:"السيرة الذاتية",d:"النسخة الأولى من موقع السيرة الذاتية",icon:"📃"},
+ {r:"cv",t:"مصمم السيرة الذاتية",d:"صمم سيرتك الذاتية باحتراف من المتصفح",icon:"🖋️"},
+ {r:"cv1",t:"مصمم السيرة v2",d:"نسخة مطورة من مصمم السيرة الذاتية",icon:"✍️"}]},
+{icon:"🕹️",name:"محاكاة الهكر والأمان",items:[
+ {r:"RAT-AS",t:"نظام الإمبراطور",d:"محاكاة نظام التحكم عن بعد — عرض تعليمي",icon:"👁️",star:1},
+ {r:"RAT_URLpro",t:"اختراق بالرابط برو",d:"محاكاة وهمية للتوعية بمخاطر الروابط",icon:"🎭",pw:"admin / admin123"},
+ {r:"RAT_URL",t:"اختراق بالرابط",d:"محاكاة تعليمية لمخاطر الروابط المجهولة",icon:"🕸️"},
+ {r:"rat1",t:"محاكاة الهكر v1",d:"تجربة محاكاة الهكر — الإصدار الأول",icon:"💀"},
+ {r:"rat",t:"محاكاة الرات",d:"تجربة محاكاة برمجية RAT للتوعية",icon:"🐀"},
+ {r:"hak_v3",t:"محاكاة الهكر v3",d:"تجربة محاكاة الهكر — الإصدار الثالث",icon:"🖥️",pw:"يفتح بأي معرف مستخدم"},
+ {r:"hak_v2",t:"محاكاة الهكر v2",d:"تجربة محاكاة الهكر — الإصدار الثاني",icon:"⌨️"},
+ {r:"hak_v1",t:"محاكاة الهكر v1",d:"تجربة محاكاة الهكر — الإصدار الأول",icon:"🔓",pw:"معرف المستخدم: 6113061454"}]},
+{icon:"🔍",name:"أدوات التتبع والفحص",items:[
+ {r:"Track-information",t:"تتبع المعلومات",d:"نظام تتبع وعرض معلومات الأجهزة",icon:"📡",star:1},
+ {r:"to-examine-WEB",t:"فاحص المواقع",d:"أداة فحص المواقع — لأغراض تعليمية",icon:"🧪"},
+ {r:"URL",t:"فاحص الروابط",d:"افحص أي رابط قبل فتحه — Link Inspector",icon:"🔗"},
+ {r:"Collect-image-information-1",t:"معلومات الصورة برو",d:"استخراج بيانات الصور — نسخة مطورة",icon:"🖼️"},
+ {r:"Collect-image-information-",t:"معلومات الصورة",d:"أداة استخراج بيانات الصور التجريبية",icon:"📷"}]},
+{icon:"⚡",name:"اختبارات قوة الجهاز",items:[
+ {r:"System-stress-V3",t:"اختبار القوة v3",d:"أقوى إصدار من اختبار إجهاد الجهاز",icon:"🚀",star:1},
+ {r:"stress-test-V2",t:"اختبار الإجهاد v2",d:"اختبار إجهاد متقدم للجهاز",icon:"🔥"},
+ {r:"System-stress-V1",t:"اختبار الإجهاد v1",d:"الإصدار الأول من اختبار إجهاد الجهاز",icon:"💪"},
+ {r:"-",t:"اختبار قوة الجهاز",d:"اختبار بسيط لقوة وأداء الجهاز",icon:"⏱️"}]},
+{icon:"📸",name:"الكاميرا والفلاتر",items:[
+ {r:"hand-filter-1pro",t:"VisionVerse Pro",d:"الذكاء البصري التفاعلي — رسم وفلاتر بالكاميرا",icon:"🪐",star:1},
+ {r:"hand-filter-3",t:"فلتر الكاميرا v3",d:"رسم وفلاتر عبر كاميرا الويب — v3",icon:"🎨"},
+ {r:"hand-filter-2",t:"فلتر الكاميرا v2",d:"رسم وفلاتر عبر كاميرا الويب — v2",icon:"🖌️"},
+ {r:"hand-filter-1",t:"فلتر الكاميرا v1",d:"رسم وفلاتر عبر كاميرا الويب — v1",icon:"📹"}]},
+{icon:"🎞️",name:"تحويل الصور لرموز",items:[
+ {r:"Image-ascii-3",t:"ASCII Art v3",d:"حوّل صورك لرموز وأرقام — أحدث إصدار",icon:"🔤",star:1},
+ {r:"Image-ascii-2",t:"ASCII Art v2",d:"محول الصور إلى ASCII Art — v2",icon:"🔡"},
+ {r:"Image-ascii",t:"ASCII Art",d:"محول الصور إلى ASCII Art",icon:"🔣"}]},
+{icon:"📄",name:"أدوات PDF",items:[
+ {r:"pdf-new",t:"PDF Maker Pro",d:"اصنع ملفات PDF عربية من المتصفح",icon:"📝",star:1},
+ {r:"reader-pdf-pro",t:"قارئ PDF برو",d:"القارئ التفاعلي المتكامل — نسخة برو",icon:"📚"},
+ {r:"reader-pdf-",t:"قارئ PDF",d:"القارئ التفاعلي لملفات PDF",icon:"📖"}]},
+{icon:"🛠️",name:"أدوات الويب",items:[
+ {r:"mind-map",t:"MindMapper Pro",d:"خرائط ذهنية احترافية من المتصفح",icon:"🧠",star:1},
+ {r:"QR",t:"مولّد QR",d:"أنشئ أكواد QR بسرعة وسهولة",icon:"🔳"},
+ {r:"Shorten-links-",t:"مختصر الروابط",d:"اختصر روابطك وأنشئ باركود لها",icon:"✂️"},
+ {r:"slogan",t:"مصمم الشعارات",d:"شعارات متحركة احترافية — Animated Logo",icon:"🎬"},
+ {r:"Featured-text",t:"النصوص المميزة",d:"مكتبة النصوص المميزة الجاهزة",icon:"💬"},
+ {r:"-2",t:"إضافة ٢",d:"أداة الإضافة للأرقام المصرية",icon:"➕"}]},
+{icon:"💻",name:"التطوير والبرمجة",items:[
+ {r:"html",t:"محرر HTML المتطور",d:"محرر كود HTML متكامل من المتصفح",icon:"🧑‍💻",star:1},
+ {r:"html2",t:"محرر HTML مباشر",d:"محرر HTML مباشر وسريع",icon:"🌐"},
+ {r:"English4Dev",t:"English4Dev",d:"تعلم الإنجليزية للمبرمجين",icon:"🇬🇧"}]},
+{icon:"🎓",name:"تعليم وتوعية",items:[
+ {r:"ai",t:"الذكاء الاصطناعي",d:"موقع تعليمي: مميزات الذكاء الاصطناعي ومخاطره",icon:"🤖",star:1},
+ {r:"NFC",t:"ضد التدخين",d:"موقع توعية بأضرار التدخين",icon:"🚭"},
+ {r:"same",t:"نفس برو",d:"موقع توعية — نسخة برو",icon:"🫁"},
+ {r:"Religious-question-game",t:"الأسئلة الدينية",d:"لعبة أسئلة دينية للأصدقاء والعائلة",icon:"🕌"}]},
+{icon:"📦",name:"مستودعات",items:[
+ {r:"WEB_DATABASE",t:"WEB DATABASE",d:"قاعدة بيانات وإعدادات — مستودع بدون موقع مباشر",icon:"🗄️",nolive:1}]}
+];
+const GH="https://github.com/Alambrator100k/",PG="https://alambrator100k.github.io/";
+const main=document.getElementById('main'),gnav=document.getElementById('gnav');
+GROUPS.forEach((g,gi)=>{
+  const sec=document.createElement('section');sec.className='group';sec.id='g'+gi;
+  const head=document.createElement('div');head.className='ghead';
+  head.innerHTML='<span class="gicon">'+g.icon+'</span><h2></h2><span class="count">'+g.items.length+' مشروع</span>';
+  head.querySelector('h2').textContent=g.name;sec.appendChild(head);
+  const wrap=document.createElement('div');wrap.className='railwrap';
+  const rail=document.createElement('div');rail.className='rail';
+  g.items.forEach(p=>{
+    const url=PG+p.r+'/';
+    const c=document.createElement('article');c.className='card';
+    c.dataset.s=(p.t+' '+p.d+' '+p.r).toLowerCase();
+    let h='';
+    if(p.star)h+='<span class="star">⭐ مميز</span>';
+    h+='<div class="picon">'+p.icon+'</div><h3></h3><div class="repo">'+p.r+'</div><p></p>';
+    if(p.pw)h+='<div class="pw">🔑 '+p.pw+'</div>';
+    h+='<div class="actions">';
+    if(p.nolive){h+='<span class="nolive">مستودع فقط</span>';}
+    else{h+='<button class="open" data-u="'+url+'" data-t="">فتح داخل الموقع</button>';}
+    h+='<a class="gh" href="'+GH+p.r+'" target="_blank" rel="noopener" title="المستودع">🐙</a></div>';
+    c.innerHTML=h;
+    c.querySelector('h3').textContent=p.t;
+    c.querySelector('p').textContent=p.d;
+    const b=c.querySelector('.open');if(b)b.dataset.t=p.t;
+    rail.appendChild(c);
+  });
+  const prev=document.createElement('button');prev.className='arrow prev';prev.textContent='❮';prev.setAttribute('aria-label','السابق');
+  const next=document.createElement('button');next.className='arrow next';next.textContent='❯';next.setAttribute('aria-label','التالي');
+  const step=()=>Math.max(220,rail.clientWidth*0.7);
+  prev.onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+  next.onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
+  wrap.appendChild(rail);wrap.appendChild(prev);wrap.appendChild(next);
+  sec.appendChild(wrap);main.appendChild(sec);
+  const chip=document.createElement('a');chip.href='#g'+gi;chip.textContent=g.icon+' '+g.name;gnav.appendChild(chip);
+});
+/* entrance animation */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}}),{threshold:.08});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+/* search */
+const q=document.getElementById('q'),empty=document.getElementById('empty');
+q.addEventListener('input',()=>{
+  const v=q.value.trim().toLowerCase();let any=false;
+  document.querySelectorAll('.group').forEach(g=>{
+    let vis=0;
+    g.querySelectorAll('.card').forEach(c=>{
+      const ok=!v||c.dataset.s.includes(v);
+      c.style.display=ok?'':'none';if(ok)vis++;
     });
-
-    // تحديث التاريخ
-    function updateDate() {
-        const now = new Date();
-        document.getElementById('lastUpdate').textContent = now.toLocaleDateString('ar-EG', { year:'numeric', month:'long', day:'numeric', weekday:'long' });
-    }
-
-    // أنيميشن الأعداد
-    function animateStats() {
-        const targets = [
-            { el: document.getElementById('totalProjects'), target: projects.length },
-            { el: document.getElementById('withDemo'), target: projects.filter(p => p.demoUrl).length },
-            { el: document.getElementById('webProjects'), target: projects.filter(p => p.type === 'web').length }
-        ];
-        targets.forEach(({el, target}) => {
-            let current = 0;
-            const step = Math.max(1, Math.floor(target / 30));
-            const interval = setInterval(() => {
-                current += step;
-                if (current >= target) { current = target; clearInterval(interval); }
-                el.textContent = current;
-            }, 25);
-        });
-    }
-
-    // ========== الميزات الجديدة: ملء الشاشة + الوضع الفاتح/الداكن ==========
-    // 1. ملء الشاشة
-    const fullscreenBtn = document.getElementById('fullscreenBtn');
-    fullscreenBtn.addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen?.() || document.documentElement.webkitRequestFullscreen?.();
-        } else {
-            document.exitFullscreen?.() || document.webkitExitFullscreen?.();
-        }
-    });
-
-    // 2. تبديل الوضع (فاتح / داكن)
-    const themeToggle = document.getElementById('themeToggle');
-    const themeLabel = document.getElementById('themeLabel');
-    let isDark = true; // الوضع الافتراضي داكن
-
-    themeToggle.addEventListener('click', () => {
-        document.body.classList.toggle('light-mode');
-        isDark = !document.body.classList.contains('light-mode');
-        themeLabel.textContent = isDark ? 'الوضع الداكن' : 'الوضع الفاتح';
-        themeToggle.innerHTML = `<i class="${isDark ? 'fas fa-moon' : 'fas fa-sun'}"></i> <span id="themeLabel">${isDark ? 'الوضع الداكن' : 'الوضع الفاتح'}</span>`;
-    });
-
-    // تهيئة البطاقات (Intersection Observer)
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, { threshold: 0.1 });
-
-    window.addEventListener('load', function() {
-        renderProjects('all');
-        updateDate();
-        animateStats();
-        document.querySelectorAll('.project-card').forEach(card => observer.observe(card));
-    });
+    g.style.display=vis?'':'none';if(vis)any=true;
+  });
+  empty.style.display=any?'none':'block';
+});
+/* themes */
+const KEY='alb-theme';
+const saved=(()=>{try{return localStorage.getItem(KEY)}catch(e){return null}})();
+if(saved)document.body.dataset.theme=saved;
+const mark=()=>document.querySelectorAll('.themes button').forEach(b=>b.classList.toggle('on',b.dataset.t===document.body.dataset.theme));
+mark();
+document.querySelectorAll('.themes button').forEach(b=>b.onclick=()=>{
+  document.body.dataset.theme=b.dataset.t;
+  try{localStorage.setItem(KEY,b.dataset.t)}catch(e){}
+  mark();
+});
+/* modal viewer */
+const modal=document.getElementById('modal'),mf=document.getElementById('mframe'),
+      mtitle=document.getElementById('mtitle'),mnew=document.getElementById('mnew'),
+      mload=document.getElementById('mload');
+mf.addEventListener('load',()=>mload.style.display='none');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.open');if(!b)return;
+  mtitle.textContent=b.dataset.t;mnew.href=b.dataset.u;
+  mload.style.display='grid';mf.src=b.dataset.u;
+  modal.classList.add('on');document.body.style.overflow='hidden';
+});
+const close=()=>{modal.classList.remove('on');mf.src='about:blank';document.body.style.overflow='';};
+document.getElementById('mclose').onclick=close;
+modal.addEventListener('click',e=>{if(e.target===modal)close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))close();});
 </script>
-<!-- alambrator-footer --><div style="text-align:center;padding:14px 10px;margin:0;font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#9ca3af;background:transparent;clear:both"><a href="https://alambrator100k.github.io/" style="color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700" target="_self" rel="noopener">&#128081; ALAMBRATOR</a></div>
 </body>
 </html>
