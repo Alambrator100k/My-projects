@@ -185,7 +185,7 @@ footer a{color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700}
 <script>
 const GROUPS=[
 {icon:"👤",name:"الموقع الشخصي والسيرة الذاتية",items:[
- {r:"alambrator100k.github.io",t:"الموقع الرئيسي",d:"موقع ALAMBRATOR الرئيسي — أيمن أبوزيد",icon:"👑",star:1},
+ {r:"alambrator100k.github.io",t:"الموقع الرئيسي",d:"موقع ALAMBRATOR الرئيسي — أيمن أبوزيد",icon:"👑",star:1,u:"https://alambrator100k.github.io/"},
  {r:"as",t:"أس — السيرة الذاتية",d:"موقع السيرة الذاتية التفاعلي",icon:"✨"},
  {r:"Ayman-Abu-Zeid-3",t:"السيرة الذاتية برو",d:"النسخة الاحترافية من السيرة الذاتية",icon:"📇"},
  {r:"Ayman-Abu-Zeid-2",t:"السيرة الذاتية ٢",d:"النسخة الثانية من موقع السيرة الذاتية",icon:"📄"},
@@ -254,7 +254,7 @@ GROUPS.forEach((g,gi)=>{
   const wrap=document.createElement('div');wrap.className='railwrap';
   const rail=document.createElement('div');rail.className='rail';
   g.items.forEach(p=>{
-    const url=PG+p.r+'/';
+    const url=p.u||PG+p.r+'/';
     const c=document.createElement('article');c.className='card';
     c.dataset.s=(p.t+' '+p.d+' '+p.r).toLowerCase();
     let h='';
