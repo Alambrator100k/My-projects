@@ -123,6 +123,20 @@ main{max-width:1280px;margin:0 auto;padding:10px 20px 40px}
 .railwrap:hover .arrow{opacity:1}
 .arrow.prev{right:-8px}.arrow.next{left:-8px}
 @media (hover:none){.arrow{display:none}}
+.ic{width:1.05em;height:1.05em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-.16em;flex:none}
+.picon .ic{width:26px;height:26px}
+.gicon{display:inline-flex}.gicon .ic{width:22px;height:22px}
+.brand .crown{display:inline-flex}.brand .crown .ic{width:28px;height:28px}
+.themes .ic{width:16px;height:16px}
+.star{display:inline-flex;align-items:center;gap:4px}.star .ic{width:11px;height:11px;stroke-width:2.4}
+.pw{display:inline-flex;align-items:center;gap:6px}
+.sic{display:inline-flex}.sic .ic{width:16px;height:16px}
+.mload .ic{width:36px;height:36px}
+.mbar .ic{width:13px;height:13px}
+footer .ic{width:12px;height:12px}
+.gnav a{display:inline-flex;align-items:center;gap:6px}
+.gnav .ic{width:14px;height:14px}
+.empty .ic{width:15px;height:15px}
 /* ---------- Modal viewer ---------- */
 .modal{
   position:fixed;inset:0;z-index:100;background:var(--modal);
@@ -153,103 +167,105 @@ footer a{color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700}
 </style>
 </head>
 <body data-theme="light">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 17h18M4 17L3 8l5 4 4-7 4 7 5-4-1 9z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 13A8 8 0 1 1 11 4a7 7 0 0 0 9 9z"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></symbol><symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 8c3-3 5 3 8 0s5 3 8 0M2 14c3-3 5 3 8 0s5 3 8 0M2 20c3-3 5 3 8 0s5 3 8 0"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6-5.4-2.9L6.6 19.7l1.1-6L3.2 9.4l6.1-.8z"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2.5 2.5M14 9l2 2"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></symbol><symbol id="i-idcard" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16a3 3 0 0 1 6 0M14 9h5M14 13h5M14 16h3"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6zM15 2v4h4"/></symbol><symbol id="i-doc2" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6zM15 2v4h4M9 11h6M9 15h6"/></symbol><symbol id="i-quill" viewBox="0 0 24 24"><path d="M20 4c-6 0-11 5-12 12l-3 3M20 4c1 6-4 11-10 12M8 16l-4 1 1-4"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-mask" viewBox="0 0 24 24"><path d="M3 6c4 2 14 2 18 0v6a9 9 0 0 1-18 0z"/><circle cx="9" cy="11" r="1.4"/><circle cx="15" cy="11" r="1.4"/><path d="M10 16h4"/></symbol><symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.5 5.5c4 3 9 3 13 0M5.5 18.5c4-3 9-3 13 0"/></symbol><symbol id="i-skull" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M9 21v-3M15 21v-3M10.5 21h3M9 10h.1M15 10h.1M11 13h2"/></symbol><symbol id="i-mouse" viewBox="0 0 24 24"><path d="M17 9a5 5 0 0 0-10 0v6a5 5 0 0 0 10 0zM12 6v4M17 9l4-2M7 9L3 7"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></symbol><symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 10h.1M10 10h.1M14 10h.1M18 10h.1M7 14h10"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0"/><circle cx="12" cy="15.5" r="1.4"/></symbol><symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M6 9h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5 2l-1.5-2h-7L7 18a3 3 0 0 1-5-2v-3a4 4 0 0 1 4-4zM8 12v4M6 14h4M16 13h.1M18.5 15.5h.1"/></symbol><symbol id="i-dish" viewBox="0 0 24 24"><path d="M4 20a10 10 0 0 1 14-14M4 20l6-6M4 20h6v-6"/><circle cx="15" cy="9" r="1.6"/><path d="M18 6a4 4 0 0 1 3 3M20 3a8 8 0 0 1 5 5" stroke-linecap="round"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v5L4.5 18a2.4 2.4 0 0 0 2 3.5h11a2.4 2.4 0 0 0 2-3.5L14 8V3M7.5 14h9"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15l6-6M10 6l1.5-1.5a3.5 3.5 0 0 1 5 5L15 11M14 18l-1.5 1.5a3.5 3.5 0 0 1-5-5L9 13"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-5 4 4 3-3 6 6"/></symbol><symbol id="i-cam2" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="12" rx="2"/><path d="M17 11l4-2v8l-4-2"/><circle cx="10" cy="13" r="3"/></symbol><symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/><path d="M12 12l6-6"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2c4 3 5 8 3 13l-3 2-3-2C7 10 8 5 12 2zM9 15l-3 1 1 3M15 15l3 1-1 3M12 22v-4"/><circle cx="12" cy="9" r="1.6"/></symbol><symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2-5 .5 1.5 1.5 2 2 2 0-3 0-6 2-8z"/></symbol><symbol id="i-arm" viewBox="0 0 24 24"><path d="M5 11V7a3 3 0 0 1 6 0M5 11H4a2 2 0 0 0 0 4h1M5 11v4M11 7v8M11 15c0 3 2 5 5 5h3a2 2 0 0 0 0-4h-2"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol><symbol id="i-planet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M3.5 15.5c-2-1 8-9 14-10 3-.5 5 0 4.5 2-.5 2.5-8 8-14 9-2 .4-3.6 0-4.5-1z"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="9.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="9.5" r="1.2"/><path d="M12 21c-4 0-4-3-2-4 1.5-.8 4-.5 4-2.5"/></symbol><symbol id="i-brush" viewBox="0 0 24 24"><path d="M14 4l6 6-7 7-6-6zM7 13l-3.5 5.5a2 2 0 0 0 3 3L12 18M4 22h6"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l2-3h4l2 3"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-abc" viewBox="0 0 24 24"><path d="M4 18L7 8l3 10M5.2 14h3.6M11 18l2.5-10L16 18M12.3 14h2.4M18 9h2.5a1.8 1.8 0 0 1 0 3.6H18zm0 3.6h3a1.8 1.8 0 0 1 0 3.6h-3z"/></symbol><symbol id="i-ab2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l2-6 2 6M7.6 13h2.8M13 15l2-6 2 6M13.6 13h2.8"/></symbol><symbol id="i-ab3" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h.1M11 9h.1M15 9h.1M7 13h.1M11 13h4M7 17h8"/></symbol><symbol id="i-pendoc" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6zM15 2v4h4M9 13l5-5 2 2-5 5H9z"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h14M8 7h8"/></symbol><symbol id="i-bookopen" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></symbol><symbol id="i-filepdf" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6zM15 2v4h4"/><path d="M8.5 17v-5h1.5a1.5 1.5 0 0 1 0 3H8.5M13 17v-5h1.3a1.7 2.5 0 0 1 0 5zM17.5 17v-5h2M17.5 14.5h1.8" stroke-width="1.6"/></symbol><symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 3 5 3 3 0 0 0 5 2V6a3 3 0 0 0-3-2zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-3 5 3 3 0 0 1-5 2"/></symbol><symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></symbol><symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 19M8 15.5L20 5"/></symbol><symbol id="i-clap" viewBox="0 0 24 24"><path d="M3 9h18v10H3zM3 9l2-5h14l2 5zM7.5 5.5L9 9M12.5 5.5L14 9M17.5 5.5L19 9"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4zM8 9h8M8 13h5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14 7a4 4 0 0 1 5.5-3.7L16 6.7 17.3 8l3.4-3.5A4 4 0 0 1 17 10l-9 9a2.8 2.8 0 0 1-4-4z"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2 19h20M9 9l-1.5 1.5L9 12M15 9l1.5 1.5L15 12"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4c4-2 8 2 14 0v9c-6 2-10-2-14 0"/></symbol><symbol id="i-robot" viewBox="0 0 24 24"><rect x="5" y="9" width="14" height="10" rx="2"/><path d="M12 9V5M12 5a1.5 1.5 0 1 0-.1 0zM9 14h.1M15 14h.1M9 17.5h6M2 13v3M22 13v3"/></symbol><symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12M4 15h10M17 15h1M18 15v-3M21 15v-4"/></symbol><symbol id="i-lungs" viewBox="0 0 24 24"><path d="M12 4v6M12 10c-3 0-4 2-5 5l-2 5a1.5 1.5 0 0 0 1.4 2H10a2 2 0 0 0 2-2v-6M12 10c3 0 4 2 5 5l2 5a1.5 1.5 0 0 1-1.4 2H14a2 2 0 0 1-2-2v-6"/></symbol><symbol id="i-mosque" viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 1 4 4H8a4 4 0 0 1 4-4zM6 11h12v9H6zM4 20h16M10 20v-3a2 2 0 0 1 4 0v3M4 7v4M20 7v4M3 11h2M19 11h2"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13 4l-2 16"/></symbol><symbol id="i-grad" viewBox="0 0 24 24"><path d="M2 9l10-4 10 4-10 4zM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8M7.5 5.5l9 5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4L11 13M18 13v6H5V5h6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C16.3 4.7 17.3 5 17.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6a11.5 11.5 0 0 0 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></symbol></svg>
 <header>
   <div class="hwrap">
-    <div class="brand"><span class="crown">👑</span><div>ALAMBRATOR<small>مكتبة المشاريع</small></div></div>
+    <div class="brand"><span class="crown"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg></span><div>ALAMBRATOR<small>مكتبة المشاريع</small></div></div>
     <div class="search">
       <input id="q" type="search" placeholder="ابحث عن مشروع..." aria-label="بحث">
-      <span class="sic">🔍</span>
+      <span class="sic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
     </div>
     <div class="themes" role="group" aria-label="الثيمات">
-      <button data-t="light" title="نهاري">☀️</button>
-      <button data-t="dark" title="ليلي">🌙</button>
-      <button data-t="gold" title="ذهبي">🏆</button>
-      <button data-t="ocean" title="محيطي">🌊</button>
+      <button data-t="light" title="نهاري"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button data-t="dark" title="ليلي"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button data-t="gold" title="ذهبي"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg></button>
+      <button data-t="ocean" title="محيطي"><svg class="ic" aria-hidden="true"><use href="#i-waves"/></svg></button>
     </div>
   </div>
 </header>
 <nav class="gnav" id="gnav"></nav>
 <main id="main"></main>
-<div class="empty" id="empty">لا توجد نتائج مطابقة 🔍</div>
+<div class="empty" id="empty">لا توجد نتائج مطابقة <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></div>
 <div class="modal" id="modal">
   <div class="mbox">
     <div class="mbar">
       <span class="mt" id="mtitle"></span>
-      <a id="mnew" href="#" target="_blank" rel="noopener">فتح في تبويب جديد ↗</a>
-      <button id="mclose">إغلاق ✕</button>
+      <a id="mnew" href="#" target="_blank" rel="noopener">فتح في تبويب جديد <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <button id="mclose">إغلاق <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <div class="mframe"><div class="mload" id="mload">👑</div><iframe id="mframe" title="عرض المشروع"></iframe></div>
+    <div class="mframe"><div class="mload" id="mload"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg></div><iframe id="mframe" title="عرض المشروع"></iframe></div>
   </div>
 </div>
-<footer><a href="https://alambrator100k.github.io/" target="_blank" rel="noopener">&#128081; ALAMBRATOR</a></footer>
+<footer><a href="https://alambrator100k.github.io/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg> ALAMBRATOR</a></footer>
 <script>
 const GROUPS=[
-{icon:"👤",name:"الموقع الشخصي والسيرة الذاتية",items:[
- {r:"alambrator100k.github.io",t:"الموقع الرئيسي",d:"موقع ALAMBRATOR الرئيسي — أيمن أبوزيد",icon:"👑",star:1,u:"https://alambrator100k.github.io/"},
- {r:"as",t:"أس — السيرة الذاتية",d:"موقع السيرة الذاتية التفاعلي",icon:"✨"},
- {r:"Ayman-Abu-Zeid-3",t:"السيرة الذاتية برو",d:"النسخة الاحترافية من السيرة الذاتية",icon:"📇"},
- {r:"Ayman-Abu-Zeid-2",t:"السيرة الذاتية ٢",d:"النسخة الثانية من موقع السيرة الذاتية",icon:"📄"},
- {r:"Ayman-Abu-Zeid",t:"السيرة الذاتية",d:"النسخة الأولى من موقع السيرة الذاتية",icon:"📃"},
- {r:"cv",t:"مصمم السيرة الذاتية",d:"صمم سيرتك الذاتية باحتراف من المتصفح",icon:"🖋️"},
- {r:"cv1",t:"مصمم السيرة v2",d:"نسخة مطورة من مصمم السيرة الذاتية",icon:"✍️"}]},
-{icon:"🕹️",name:"محاكاة الهكر والأمان",items:[
- {r:"RAT-AS",t:"نظام الإمبراطور",d:"محاكاة نظام التحكم عن بعد — عرض تعليمي",icon:"👁️",star:1},
- {r:"RAT_URLpro",t:"اختراق بالرابط برو",d:"محاكاة وهمية للتوعية بمخاطر الروابط",icon:"🎭",pw:"admin / admin123"},
- {r:"RAT_URL",t:"اختراق بالرابط",d:"محاكاة تعليمية لمخاطر الروابط المجهولة",icon:"🕸️"},
- {r:"rat1",t:"محاكاة الهكر v1",d:"تجربة محاكاة الهكر — الإصدار الأول",icon:"💀"},
- {r:"rat",t:"محاكاة الرات",d:"تجربة محاكاة برمجية RAT للتوعية",icon:"🐀"},
- {r:"hak_v3",t:"محاكاة الهكر v3",d:"تجربة محاكاة الهكر — الإصدار الثالث",icon:"🖥️",pw:"يفتح بأي معرف مستخدم"},
- {r:"hak_v2",t:"محاكاة الهكر v2",d:"تجربة محاكاة الهكر — الإصدار الثاني",icon:"⌨️"},
- {r:"hak_v1",t:"محاكاة الهكر v1",d:"تجربة محاكاة الهكر — الإصدار الأول",icon:"🔓",pw:"معرف المستخدم: 6113061454"}]},
-{icon:"🔍",name:"أدوات التتبع والفحص",items:[
- {r:"Track-information",t:"تتبع المعلومات",d:"نظام تتبع وعرض معلومات الأجهزة",icon:"📡",star:1},
- {r:"to-examine-WEB",t:"فاحص المواقع",d:"أداة فحص المواقع — لأغراض تعليمية",icon:"🧪"},
- {r:"URL",t:"فاحص الروابط",d:"افحص أي رابط قبل فتحه — Link Inspector",icon:"🔗"},
- {r:"Collect-image-information-1",t:"معلومات الصورة برو",d:"استخراج بيانات الصور — نسخة مطورة",icon:"🖼️"},
- {r:"Collect-image-information-",t:"معلومات الصورة",d:"أداة استخراج بيانات الصور التجريبية",icon:"📷"}]},
-{icon:"⚡",name:"اختبارات قوة الجهاز",items:[
- {r:"System-stress-V3",t:"اختبار القوة v3",d:"أقوى إصدار من اختبار إجهاد الجهاز",icon:"🚀",star:1},
- {r:"stress-test-V2",t:"اختبار الإجهاد v2",d:"اختبار إجهاد متقدم للجهاز",icon:"🔥"},
- {r:"System-stress-V1",t:"اختبار الإجهاد v1",d:"الإصدار الأول من اختبار إجهاد الجهاز",icon:"💪"},
- {r:"-",t:"اختبار قوة الجهاز",d:"اختبار بسيط لقوة وأداء الجهاز",icon:"⏱️"}]},
-{icon:"📸",name:"الكاميرا والفلاتر",items:[
- {r:"hand-filter-1pro",t:"VisionVerse Pro",d:"الذكاء البصري التفاعلي — رسم وفلاتر بالكاميرا",icon:"🪐",star:1},
- {r:"hand-filter-3",t:"فلتر الكاميرا v3",d:"رسم وفلاتر عبر كاميرا الويب — v3",icon:"🎨"},
- {r:"hand-filter-2",t:"فلتر الكاميرا v2",d:"رسم وفلاتر عبر كاميرا الويب — v2",icon:"🖌️"},
- {r:"hand-filter-1",t:"فلتر الكاميرا v1",d:"رسم وفلاتر عبر كاميرا الويب — v1",icon:"📹"}]},
-{icon:"🎞️",name:"تحويل الصور لرموز",items:[
- {r:"Image-ascii-3",t:"ASCII Art v3",d:"حوّل صورك لرموز وأرقام — أحدث إصدار",icon:"🔤",star:1},
- {r:"Image-ascii-2",t:"ASCII Art v2",d:"محول الصور إلى ASCII Art — v2",icon:"🔡"},
- {r:"Image-ascii",t:"ASCII Art",d:"محول الصور إلى ASCII Art",icon:"🔣"}]},
-{icon:"📄",name:"أدوات PDF",items:[
- {r:"pdf-new",t:"PDF Maker Pro",d:"اصنع ملفات PDF عربية من المتصفح",icon:"📝",star:1},
- {r:"reader-pdf-pro",t:"قارئ PDF برو",d:"القارئ التفاعلي المتكامل — نسخة برو",icon:"📚"},
- {r:"reader-pdf-",t:"قارئ PDF",d:"القارئ التفاعلي لملفات PDF",icon:"📖"}]},
-{icon:"🛠️",name:"أدوات الويب",items:[
- {r:"mind-map",t:"MindMapper Pro",d:"خرائط ذهنية احترافية من المتصفح",icon:"🧠",star:1},
- {r:"QR",t:"مولّد QR",d:"أنشئ أكواد QR بسرعة وسهولة",icon:"🔳"},
- {r:"Shorten-links-",t:"مختصر الروابط",d:"اختصر روابطك وأنشئ باركود لها",icon:"✂️"},
- {r:"slogan",t:"مصمم الشعارات",d:"شعارات متحركة احترافية — Animated Logo",icon:"🎬"},
- {r:"Featured-text",t:"النصوص المميزة",d:"مكتبة النصوص المميزة الجاهزة",icon:"💬"},
- {r:"-2",t:"إضافة ٢",d:"أداة الإضافة للأرقام المصرية",icon:"➕"}]},
-{icon:"💻",name:"التطوير والبرمجة",items:[
- {r:"html",t:"محرر HTML المتطور",d:"محرر كود HTML متكامل من المتصفح",icon:"🧑‍💻",star:1},
- {r:"html2",t:"محرر HTML مباشر",d:"محرر HTML مباشر وسريع",icon:"🌐"},
- {r:"English4Dev",t:"English4Dev",d:"تعلم الإنجليزية للمبرمجين",icon:"🇬🇧"}]},
-{icon:"🎓",name:"تعليم وتوعية",items:[
- {r:"ai",t:"الذكاء الاصطناعي",d:"موقع تعليمي: مميزات الذكاء الاصطناعي ومخاطره",icon:"🤖",star:1},
- {r:"NFC",t:"ضد التدخين",d:"موقع توعية بأضرار التدخين",icon:"🚭"},
- {r:"same",t:"نفس برو",d:"موقع توعية — نسخة برو",icon:"🫁"},
- {r:"Religious-question-game",t:"الأسئلة الدينية",d:"لعبة أسئلة دينية للأصدقاء والعائلة",icon:"🕌"}]},
-{icon:"📦",name:"مستودعات",items:[
- {r:"WEB_DATABASE",t:"WEB DATABASE",d:"قاعدة بيانات وإعدادات — مستودع بدون موقع مباشر",icon:"🗄️",nolive:1}]}
+{icon:"user",name:"الموقع الشخصي والسيرة الذاتية",items:[
+ {r:"alambrator100k.github.io",t:"الموقع الرئيسي",d:"موقع ALAMBRATOR الرئيسي — أيمن أبوزيد",icon:"crown",star:1,u:"https://alambrator100k.github.io/"},
+ {r:"as",t:"أس — السيرة الذاتية",d:"موقع السيرة الذاتية التفاعلي",icon:"spark"},
+ {r:"Ayman-Abu-Zeid-3",t:"السيرة الذاتية برو",d:"النسخة الاحترافية من السيرة الذاتية",icon:"idcard"},
+ {r:"Ayman-Abu-Zeid-2",t:"السيرة الذاتية ٢",d:"النسخة الثانية من موقع السيرة الذاتية",icon:"doc"},
+ {r:"Ayman-Abu-Zeid",t:"السيرة الذاتية",d:"النسخة الأولى من موقع السيرة الذاتية",icon:"doc2"},
+ {r:"cv",t:"مصمم السيرة الذاتية",d:"صمم سيرتك الذاتية باحتراف من المتصفح",icon:"quill"},
+ {r:"cv1",t:"مصمم السيرة v2",d:"نسخة مطورة من مصمم السيرة الذاتية",icon:"pen"}]},
+{icon:"gamepad",name:"محاكاة الهكر والأمان",items:[
+ {r:"RAT-AS",t:"نظام الإمبراطور",d:"محاكاة نظام التحكم عن بعد — عرض تعليمي",icon:"eye",star:1},
+ {r:"RAT_URLpro",t:"اختراق بالرابط برو",d:"محاكاة وهمية للتوعية بمخاطر الروابط",icon:"mask",pw:"admin / admin123"},
+ {r:"RAT_URL",t:"اختراق بالرابط",d:"محاكاة تعليمية لمخاطر الروابط المجهولة",icon:"web"},
+ {r:"rat1",t:"محاكاة الهكر v1",d:"تجربة محاكاة الهكر — الإصدار الأول",icon:"skull"},
+ {r:"rat",t:"محاكاة الرات",d:"تجربة محاكاة برمجية RAT للتوعية",icon:"mouse"},
+ {r:"hak_v3",t:"محاكاة الهكر v3",d:"تجربة محاكاة الهكر — الإصدار الثالث",icon:"monitor",pw:"يفتح بأي معرف مستخدم"},
+ {r:"hak_v2",t:"محاكاة الهكر v2",d:"تجربة محاكاة الهكر — الإصدار الثاني",icon:"keyboard"},
+ {r:"hak_v1",t:"محاكاة الهكر v1",d:"تجربة محاكاة الهكر — الإصدار الأول",icon:"lock",pw:"معرف المستخدم: 6113061454"}]},
+{icon:"radar",name:"أدوات التتبع والفحص",items:[
+ {r:"Track-information",t:"تتبع المعلومات",d:"نظام تتبع وعرض معلومات الأجهزة",icon:"dish",star:1},
+ {r:"to-examine-WEB",t:"فاحص المواقع",d:"أداة فحص المواقع — لأغراض تعليمية",icon:"flask"},
+ {r:"URL",t:"فاحص الروابط",d:"افحص أي رابط قبل فتحه — Link Inspector",icon:"link"},
+ {r:"Collect-image-information-1",t:"معلومات الصورة برو",d:"استخراج بيانات الصور — نسخة مطورة",icon:"image"},
+ {r:"Collect-image-information-",t:"معلومات الصورة",d:"أداة استخراج بيانات الصور التجريبية",icon:"cam2"}]},
+{icon:"bolt",name:"اختبارات قوة الجهاز",items:[
+ {r:"System-stress-V3",t:"اختبار القوة v3",d:"أقوى إصدار من اختبار إجهاد الجهاز",icon:"rocket",star:1},
+ {r:"stress-test-V2",t:"اختبار الإجهاد v2",d:"اختبار إجهاد متقدم للجهاز",icon:"fire"},
+ {r:"System-stress-V1",t:"اختبار الإجهاد v1",d:"الإصدار الأول من اختبار إجهاد الجهاز",icon:"arm"},
+ {r:"-",t:"اختبار قوة الجهاز",d:"اختبار بسيط لقوة وأداء الجهاز",icon:"clock"}]},
+{icon:"camera",name:"الكاميرا والفلاتر",items:[
+ {r:"hand-filter-1pro",t:"VisionVerse Pro",d:"الذكاء البصري التفاعلي — رسم وفلاتر بالكاميرا",icon:"planet",star:1},
+ {r:"hand-filter-3",t:"فلتر الكاميرا v3",d:"رسم وفلاتر عبر كاميرا الويب — v3",icon:"palette"},
+ {r:"hand-filter-2",t:"فلتر الكاميرا v2",d:"رسم وفلاتر عبر كاميرا الويب — v2",icon:"brush"},
+ {r:"hand-filter-1",t:"فلتر الكاميرا v1",d:"رسم وفلاتر عبر كاميرا الويب — v1",icon:"video"}]},
+{icon:"film",name:"تحويل الصور لرموز",items:[
+ {r:"Image-ascii-3",t:"ASCII Art v3",d:"حوّل صورك لرموز وأرقام — أحدث إصدار",icon:"abc",star:1},
+ {r:"Image-ascii-2",t:"ASCII Art v2",d:"محول الصور إلى ASCII Art — v2",icon:"ab2"},
+ {r:"Image-ascii",t:"ASCII Art",d:"محول الصور إلى ASCII Art",icon:"ab3"}]},
+{icon:"doc",name:"أدوات PDF",items:[
+ {r:"pdf-new",t:"PDF Maker Pro",d:"اصنع ملفات PDF عربية من المتصفح",icon:"pendoc",star:1},
+ {r:"reader-pdf-pro",t:"قارئ PDF برو",d:"القارئ التفاعلي المتكامل — نسخة برو",icon:"book"},
+ {r:"reader-pdf-",t:"قارئ PDF",d:"القارئ التفاعلي لملفات PDF",icon:"bookopen"}]},
+{icon:"wrench",name:"أدوات الويب",items:[
+ {r:"mind-map",t:"MindMapper Pro",d:"خرائط ذهنية احترافية من المتصفح",icon:"brain",star:1},
+ {r:"QR",t:"مولّد QR",d:"أنشئ أكواد QR بسرعة وسهولة",icon:"qr"},
+ {r:"Shorten-links-",t:"مختصر الروابط",d:"اختصر روابطك وأنشئ باركود لها",icon:"cut"},
+ {r:"slogan",t:"مصمم الشعارات",d:"شعارات متحركة احترافية — Animated Logo",icon:"clap"},
+ {r:"Featured-text",t:"النصوص المميزة",d:"مكتبة النصوص المميزة الجاهزة",icon:"chat"},
+ {r:"-2",t:"إضافة ٢",d:"أداة الإضافة للأرقام المصرية",icon:"plus"}]},
+{icon:"code",name:"التطوير والبرمجة",items:[
+ {r:"html",t:"محرر HTML المتطور",d:"محرر كود HTML متكامل من المتصفح",icon:"laptop",star:1},
+ {r:"html2",t:"محرر HTML مباشر",d:"محرر HTML مباشر وسريع",icon:"globe"},
+ {r:"English4Dev",t:"English4Dev",d:"تعلم الإنجليزية للمبرمجين",icon:"flag"}]},
+{icon:"grad",name:"تعليم وتوعية",items:[
+ {r:"ai",t:"الذكاء الاصطناعي",d:"موقع تعليمي: مميزات الذكاء الاصطناعي ومخاطره",icon:"robot",star:1},
+ {r:"NFC",t:"ضد التدخين",d:"موقع توعية بأضرار التدخين",icon:"no"},
+ {r:"same",t:"نفس برو",d:"موقع توعية — نسخة برو",icon:"lungs"},
+ {r:"Religious-question-game",t:"الأسئلة الدينية",d:"لعبة أسئلة دينية للأصدقاء والعائلة",icon:"mosque"}]},
+{icon:"box",name:"مستودعات",items:[
+ {r:"WEB_DATABASE",t:"WEB DATABASE",d:"قاعدة بيانات وإعدادات — مستودع بدون موقع مباشر",icon:"db",nolive:1}]}
 ];
+const I=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 const GH="https://github.com/Alambrator100k/",PG="https://alambrator100k.github.io/";
 const main=document.getElementById('main'),gnav=document.getElementById('gnav');
 GROUPS.forEach((g,gi)=>{
   const sec=document.createElement('section');sec.className='group';sec.id='g'+gi;
   const head=document.createElement('div');head.className='ghead';
-  head.innerHTML='<span class="gicon">'+g.icon+'</span><h2></h2><span class="count">'+g.items.length+' مشروع</span>';
+  head.innerHTML='<span class="gicon">'+I(g.icon)+'</span><h2></h2><span class="count">'+g.items.length+' مشروع</span>';
   head.querySelector('h2').textContent=g.name;sec.appendChild(head);
   const wrap=document.createElement('div');wrap.className='railwrap';
   const rail=document.createElement('div');rail.className='rail';
@@ -258,13 +274,13 @@ GROUPS.forEach((g,gi)=>{
     const c=document.createElement('article');c.className='card';
     c.dataset.s=(p.t+' '+p.d+' '+p.r).toLowerCase();
     let h='';
-    if(p.star)h+='<span class="star">⭐ مميز</span>';
-    h+='<div class="picon">'+p.icon+'</div><h3></h3><div class="repo">'+p.r+'</div><p></p>';
-    if(p.pw)h+='<div class="pw">🔑 '+p.pw+'</div>';
+    if(p.star)h+='<span class="star">'+I('star')+' مميز</span>';
+    h+='<div class="picon">'+I(p.icon)+'</div><h3></h3><div class="repo">'+p.r+'</div><p></p>';
+    if(p.pw)h+='<div class="pw">'+I('key')+' '+p.pw+'</div>';
     h+='<div class="actions">';
     if(p.nolive){h+='<span class="nolive">مستودع فقط</span>';}
     else{h+='<button class="open" data-u="'+url+'" data-t="">فتح داخل الموقع</button>';}
-    h+='<a class="gh" href="'+GH+p.r+'" target="_blank" rel="noopener" title="المستودع">🐙</a></div>';
+    h+='<a class="gh" href="'+GH+p.r+'" target="_blank" rel="noopener" title="المستودع"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg></a></div>';
     c.innerHTML=h;
     c.querySelector('h3').textContent=p.t;
     c.querySelector('p').textContent=p.d;
@@ -278,7 +294,7 @@ GROUPS.forEach((g,gi)=>{
   next.onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
   wrap.appendChild(rail);wrap.appendChild(prev);wrap.appendChild(next);
   sec.appendChild(wrap);main.appendChild(sec);
-  const chip=document.createElement('a');chip.href='#g'+gi;chip.textContent=g.icon+' '+g.name;gnav.appendChild(chip);
+  const chip=document.createElement('a');chip.href='#g'+gi;chip.innerHTML=I(g.icon)+'<span></span>';chip.querySelector('span').textContent=g.name;gnav.appendChild(chip);
 });
 /* entrance animation */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}}),{threshold:.08});
