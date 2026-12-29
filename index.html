@@ -316,8 +316,9 @@ q.addEventListener('input',()=>{
 });
 /* themes */
 const KEY='alb-theme';
+const OKTHEMES=['light','dark','gold','ocean'];
 const saved=(()=>{try{return localStorage.getItem(KEY)}catch(e){return null}})();
-if(saved)document.body.dataset.theme=saved;
+if(saved&&OKTHEMES.indexOf(saved)>-1)document.body.dataset.theme=saved;
 const mark=()=>document.querySelectorAll('.themes button').forEach(b=>b.classList.toggle('on',b.dataset.t===document.body.dataset.theme));
 mark();
 document.querySelectorAll('.themes button').forEach(b=>b.onclick=()=>{
