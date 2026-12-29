@@ -263,7 +263,9 @@ const GROUPS=[
 const I=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 const GH="https://github.com/Alambrator100k/",PG="https://alambrator100k.github.io/";
 const main=document.getElementById('main'),gnav=document.getElementById('gnav');
-GROUPS.forEach((g,gi)=>{
+function mount(G){
+  main.innerHTML='';gnav.innerHTML='';
+G.forEach((g,gi)=>{
   const sec=document.createElement('section');sec.className='group';sec.id='g'+gi;
   const head=document.createElement('div');head.className='ghead';
   head.innerHTML='<span class="gicon">'+I(g.icon)+'</span><h2></h2><span class="count">'+g.items.length+' مشروع</span>';
@@ -302,7 +304,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.card').forEach(c=>io.observe(c));
 /* search */
 const q=document.getElementById('q'),empty=document.getElementById('empty');
-q.addEventListener('input',()=>{
+if(!q.__wired&&(q.__wired=1))q.addEventListener('input',()=>{
   const v=q.value.trim().toLowerCase();let any=false;
   document.querySelectorAll('.group').forEach(g=>{
     let vis=0;
@@ -314,6 +316,26 @@ q.addEventListener('input',()=>{
   });
   empty.style.display=any?'none':'block';
 });
+}
+function mapGroups(d){
+  try{
+    if(!d||!d.sections||!d.sections.length||!d.projects) return null;
+    var byId={};d.sections.forEach(function(s){byId[s.id]=s;});
+    var out=[];var idx={};
+    d.sections.forEach(function(s){idx[s.id]=out.length;out.push({icon:s.icon||'box',name:s.name,items:[]});});
+    d.projects.forEach(function(p){
+      var k=idx[p.section_id];if(k===undefined)return;
+      var repo=p.repo||'';var r=repo.indexOf('/')>-1?repo.split('/').pop():'';
+      out[k].items.push({r:r||p.url||'',t:p.title||'',d:p.desc||'',icon:p.icon||'box',star:p.featured?1:0,u:p.url||''});
+    });
+    return out.filter(function(g){return g.items.length;}).length?out.filter(function(g){return g.items.length;}):null;
+  }catch(e){return null;}
+}
+mount(GROUPS);
+fetch('https://alambrator-control.pages.dev/api/p/myprojects/bootstrap',{cache:'no-store'})
+  .then(function(r){return r.json();})
+  .then(function(d){var m=mapGroups(d);if(m&&m.length)mount(m);})
+  .catch(function(){});
 /* themes */
 const KEY='alb-theme';
 const OKTHEMES=['light','dark','gold','ocean'];
